@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CyberShield is a responsive, privacy-first cybersecurity awareness platform with a local heuristic URL scanner, Digital Arrest and APK safety guides, cyber safety education, an interactive quiz, and official Indian cybercrime reporting resources.">
+  <!-- Content Security Policy: restricts scripts/styles to local files and blocks external form submissions or data exfiltration -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none';">
+  <title>CyberShield — Cyber Security Awareness Platform</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Accessible Skip Link for keyboard users -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- =========================
+       Header & Navigation
+       ========================= -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#dashboard" class="brand" aria-label="CyberShield Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <path d="M16 3L5 7.5V15.2C5 21.8 9.7 27.6 16 29.5C22.3 27.6 27 21.8 27 15.2V7.5L16 3Z" stroke="currentColor" stroke-width="2" fill="rgba(0,245,155,0.1)"/>
+            <path d="M11.5 16.2L14.5 19.2L20.8 12.8" stroke="#00f59b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">Cyber<span>Shield</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#dashboard" class="nav-link active">Dashboard</a></li>
+          <li><a href="#scanner" class="nav-link">URL Scanner</a></li>
+          <li><a href="#digital-arrest" class="nav-link">Digital Arrest</a></li>
+          <li><a href="#apk-safety" class="nav-link">APK Safety</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
+          <li><a href="#quiz" class="nav-link">Quiz</a></li>
+          <li><a href="#reporting" class="nav-link nav-link-alert">Report 1930</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================
+         1. Home Dashboard
+         ========================= -->
+    <section id="dashboard" class="section hero-section" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              Phase 1 Frontend Prototype &bull; 100% Local &amp; Privacy-First
+            </div>
+            <h1 id="hero-heading" class="hero-title">
+              Stay Ahead of Scams.<br>
+              <span class="gradient-text">Think Before You Click.</span>
+            </h1>
+            <p class="hero-subtitle">
+              CyberShield is an interactive cybersecurity awareness platform built to help you spot phishing links, recognize Digital Arrest scams, avoid malicious APK files, and know how to report cybercrime in India.
+            </p>
+            <div class="hero-actions">
+              <a href="#scanner" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="M21 21l-4.35-4.35"></path>
+                </svg>
+                Open URL Scanner
+              </a>
+              <a href="#quiz" class="btn btn-secondary">Take Awareness Quiz</a>
+            </div>
+          </div>
+
+          <!-- Quick URL Scanner Access Card -->
+          <div class="hero-panel card" aria-labelledby="quick-scan-heading">
+            <div class="panel-header">
+              <span class="badge badge-info">Quick Access</span>
+              <span class="panel-meta">No External Uploads</span>
+            </div>
+            <h2 id="quick-scan-heading" class="panel-title">Quick URL Check</h2>
+            <p class="panel-desc">
+              Paste a suspicious link below to jump straight to the local heuristic analyzer. Submitted URLs are <strong>never opened</strong> or sent anywhere.
+            </p>
+            <form id="quick-scan-form" class="quick-scan-form" novalidate>
+              <label for="quick-url-input" class="sr-only">Enter a URL to analyze</label>
+              <input
+                type="text"
+                id="quick-url-input"
+                class="form-input mono-input"
+                placeholder="https://example.com/login"
+                autocomplete="off"
+                spellcheck="false"
+                maxlength="2048"
+              >
+              <button type="submit" class="btn btn-primary btn-full">Inspect URL Locally</button>
+            </form>
+            <p class="helper-text">
+              Tip: Never enter real passwords, OTPs, or banking information anywhere on this site.
+            </p>
+          </div>
+        </div>
+
+        <!-- Cyber Safety Statistics (Explicitly labeled as Educational Reference Data) -->
+        <div class="stats-header">
+          <h2 class="eyebrow">Platform &amp; Safety Snapshot</h2>
+          <span class="data-note">Educational reference figures &mdash; not a live threat feed</span>
+        </div>
+        <div class="stats-grid" role="list">
+          <article class="stat-card" role="listitem">
+            <div class="stat-value text-green">1930</div>
+            <div class="stat-label">India Cybercrime Helpline</div>
+            <p class="stat-detail">Official 24&times;7 number for immediate financial fraud reporting.</p>
+          </article>
+          <article class="stat-card" role="listitem">
+            <div class="stat-value text-blue">7</div>
+            <div class="stat-label">Awareness Modules</div>
+            <p class="stat-detail">Dashboard, Scanner, Digital Arrest, APKs, Guides, Quiz &amp; Reporting.</p>
+          </article>
+          <article class="stat-card" role="listitem">
+            <div class="stat-value text-green">13</div>
+            <div class="stat-label">Local Heuristic Rules</div>
+            <p class="stat-detail">Pattern checks performed strictly inside your browser.</p>
+          </article>
+          <article class="stat-card" role="listitem">
+            <div class="stat-value text-blue">0</div>
+            <div class="stat-label">Secrets Collected</div>
+            <p class="stat-detail">No passwords, OTPs, banking details, or private URLs stored.</p>
+          </article>
+        </div>
+
+        <!-- Security Awareness Quick-Nav Cards -->
+        <div class="section-subhead">
+          <h2>Explore Security Awareness Modules</h2>
+          <p>Select any card to jump directly to practical, beginner-friendly defenses.</p>
+        </div>
+        <div class="module-grid">
+          <a href="#scanner" class="module-card">
+            <div class="module-icon icon-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+              </svg>
+            </div>
+            <h3>Phishing URL Scanner</h3>
+            <p>Validate and inspect suspicious links with transparent rule-based risk indicators.</p>
+            <span class="module-tag">Local Prototype</span>
+          </a>
+
+          <a href="#digital-arrest" class="module-card">
+            <div class="module-icon icon-red" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L4 5v6c0 5.5 3.4 10.7 8 12 4.6-1.3 8-6.5 8-12V5l-8-3z"></path>
+                <path d="M12 8v4m0 4h.01"></path>
+              </svg>
+            </div>
+            <h3>Digital Arrest Awareness</h3>
+            <p>Learn how fake law-enforcement video calls pressure victims and how to shut them down.</p>
+            <span class="module-tag">High-Priority Threat</span>
+          </a>
+
+          <a href="#apk-safety" class="module-card">
+            <div class="module-icon icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+            </div>
+            <h3>Malicious App &amp; APK Safety</h3>
+            <p>Spot dangerous sideloaded APK files and risky Android permissions before installing.</p>
+            <span class="module-tag">Mobile Defense</span>
+          </a>
+
+          <a href="#education" class="module-card">
+            <div class="module-icon icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </div>
+            <h3>Cyber Safety Education</h3>
+            <p>Interactive guides on phishing emails, passwords, OTP fraud, social engineering, and UPI.</p>
+            <span class="module-tag">5 Core Topics</span>
+          </a>
+
+          <a href="#quiz" class="module-card">
+            <div class="module-icon icon-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+            </div>
+            <h3>Awareness Quiz</h3>
+            <p>Test your instincts with 10 scenario-based questions, instant explanations, and scoring.</p>
+            <span class="module-tag">Interactive Quiz</span>
+          </a>
+
+          <a href="#reporting" class="module-card">
+            <div class="module-icon icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </div>
+            <h3>Official Reporting (India)</h3>
+            <p>Reach the 1930 helpline and the official National Cybercrime Reporting Portal.</p>
+            <span class="module-tag tag-live">External Resource</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         2. Phishing URL Scanner
+         ========================= -->
+    <section id="scanner" class="section section-alt" aria-labelledby="scanner-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-prototype">Prototype &bull; Local Heuristic Engine</span>
+            <h2 id="scanner-heading" class="section-title">Phishing URL Scanner</h2>
+            <p class="section-desc">
+              Analyze URL structure and suspicious patterns directly in your browser. No external threat-detection API is called, and no URLs are opened or uploaded.
+            </p>
+          </div>
+        </div>
+
+        <div class="scanner-layout">
+          <div class="card scanner-form-card">
+            <form id="url-scanner-form" novalidate>
+              <label for="url-input" class="form-label">
+                Enter URL to Analyze
+                <span class="label-hint">(Include <code>http://</code> or <code>https://</code>)</span>
+              </label>
+              <div class="input-row">
+                <input
+                  type="text"
+                  id="url-input"
+                  name="url"
+                  class="form-input mono-input"
+                  placeholder="https://example.com/path"
+                  autocomplete="off"
+                  spellcheck="false"
+                  maxlength="2048"
+                  aria-describedby="url-help url-error"
+                >
+                <button type="submit" class="btn btn-primary">Analyze URL</button>
+                <button type="button" id="url-clear-btn" class="btn btn-ghost">Clear</button>
+              </div>
+              <p id="url-help" class="helper-text">
+                Tip: Copy and paste links as plain text. Do not visit suspicious URLs to inspect them.
+              </p>
+              <p id="url-error" class="form-error" role="alert" hidden></p>
+            </form>
+
+            <!-- Safe, non-clickable educational example buttons -->
+            <div class="sample-chips" aria-label="Educational example URLs">
+              <span class="chips-label">Try an educational example:</span>
+              <button type="button" class="chip" data-sample="https://www.india.gov.in/">Government Portal</button>
+              <button type="button" class="chip" data-sample="https://secure-kyc-update.account-verify.top/login?user=demo">HTTPS Phishing Trap</button>
+              <button type="button" class="chip" data-sample="http://192.168.1.45:8080/bank-login@verify/otp.php">IP + @ Trick</button>
+              <button type="button" class="chip" data-sample="https://bit.ly/3xAmPlE-free-gift">Shortened Link</button>
+              <button type="button" class="chip" data-sample="https://xn--pypal-4ve.com/signin">Lookalike Punycode</button>
+            </div>
+
+            <!-- Security Disclaimer Box -->
+            <div class="callout callout-warning">
+              <h3>Important Limitations &amp; Privacy Notice</h3>
+              <ul class="bullet-list">
+                <li><strong>Heuristics cannot guarantee safety:</strong> A "Low Risk Indicators" result does <em>not</em> prove a website is safe or legitimate.</li>
+                <li><strong>HTTPS alone is not proof of safety:</strong> Phishing sites routinely use free HTTPS certificates.</li>
+                <li><strong>Never opened automatically:</strong> This tool parses text only and never fetches or navigates to submitted URLs.</li>
+                <li><strong>Private &amp; offline:</strong> Your inputs stay in your browser and are never sent to public scanning services.</li>
+              </ul>
+            </div>
+
+            <!-- Session-only local check history -->
+            <div class="history-box" id="scan-history-box" hidden>
+              <div class="history-header">
+                <h3>Recent Checks (This Session Only)</h3>
+                <button type="button" id="clear-history-btn" class="btn-link">Clear history</button>
+              </div>
+              <ul id="scan-history-list" class="history-list"></ul>
+            </div>
+          </div>
+
+          <!-- Scanner Result Panel -->
+          <div class="card scanner-result-card" id="scan-result-panel" aria-live="polite">
+            <div class="result-idle" id="result-idle">
+              <div class="idle-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M12 2L4 5v6c0 5.5 3.4 10.7 8 12 4.6-1.3 8-6.5 8-12V5l-8-3z"></path>
+                  <path d="M9 12l2 2 4-4"></path>
+                </svg>
+              </div>
+              <h3>Ready to Inspect</h3>
+              <p>Submit any URL or choose an educational example to see a full breakdown of its structure and risk indicators.</p>
+              <p class="idle-note">In Phase 2, an optional Flask backend can integrate verified server-side threat-intelligence APIs using environment variables (never frontend keys).</p>
+            </div>
+
+            <div id="result-content" hidden>
+              <div class="result-top">
+                <div>
+                  <span class="result-kicker">Heuristic Indicator Level</span>
+                  <div id="risk-badge" class="risk-badge risk-low">Low Risk Indicators</div>
+                </div>
+                <div class="score-box">
+                  <span class="score-label">Pattern Score</span>
+                  <span id="risk-score" class="score-value">0 / 100</span>
+                </div>
+              </div>
+
+              <div class="meter-track" role="progressbar" id="risk-meter-track" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Heuristic risk pattern score">
+                <div class="meter-fill" id="risk-meter-fill"></div>
+              </div>
+
+              <p id="risk-summary" class="result-summary"></p>
+
+              <div class="defanged-box">
+                <span class="defanged-label">Defanged URL (safe plain text):</span>
+                <code id="defanged-url" class="defanged-code"></code>
+              </div>
+
+              <h3 class="result-subhead">URL Component Breakdown</h3>
+              <dl class="breakdown-grid" id="url-breakdown"></dl>
+
+              <h3 class="result-subhead">Heuristic Findings &amp; Explanations</h3>
+              <ul class="findings-list" id="findings-list"></ul>
+
+              <p class="result-disclaimer">
+                Reminder: Rule-based analysis is an educational aid only. Always verify domains independently through official bookmarks or apps, and never enter passwords or OTPs after clicking an unexpected link.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         3. Digital Arrest Awareness
+         ========================= -->
+    <section id="digital-arrest" class="section" aria-labelledby="da-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-danger">Critical Scam Alert</span>
+          <h2 id="da-heading" class="section-title">Digital Arrest Awareness</h2>
+          <p class="section-desc">
+            Scammers pose as police, CBI, ED, customs, or cybercrime officers on video calls to trap victims with fake legal threats.
+          </p>
+        </div>
+
+        <div class="callout callout-danger mb-lg">
+          <h3>Key Fact: "Digital Arrest" Does Not Exist</h3>
+          <p>
+            No Indian law-enforcement agency, court, or government department conducts arrests over Skype, WhatsApp, or Zoom, keeps citizens under 24&times;7 video surveillance, or asks you to transfer money to a "verification" or "safe custody" account to prove your innocence.
+          </p>
+        </div>
+
+        <div class="card-grid-4">
+          <article class="card info-card">
+            <div class="step-pill pill-red">Warning Sign 01</div>
+            <h3>Urgent Threat Calls</h3>
+            <p>A caller claims your Aadhaar, SIM, or bank account is linked to drugs, money laundering, or an illegal parcel intercepted by customs.</p>
+          </article>
+          <article class="card info-card">
+            <div class="step-pill pill-red">Warning Sign 02</div>
+            <h3>Fake Uniforms &amp; Video Setup</h3>
+            <p>Scammers wear police-style uniforms in front of staged station backdrops and show forged FIRs, warrants, or fake Supreme Court letters.</p>
+          </article>
+          <article class="card info-card">
+            <div class="step-pill pill-red">Warning Sign 03</div>
+            <h3>Forced Isolation</h3>
+            <p>They command you to lock your room, stay on camera continuously, and warn that telling family or friends will trigger immediate arrest.</p>
+          </article>
+          <article class="card info-card">
+            <div class="step-pill pill-red">Warning Sign 04</div>
+            <h3>Payment Demands</h3>
+            <p>They demand instant transfers via RTGS/NEFT/UPI to "government verification accounts" promising the money will be refunded after clearance.</p>
+          </article>
+        </div>
+
+        <div class="split-grid mt-lg">
+          <div class="card">
+            <h3>How the Impersonation Playbook Works</h3>
+            <ol class="timeline-list">
+              <li>
+                <strong>Hook &amp; Fear:</strong> Automated IVR or cold call citing a fake courier, blocked SIM, or unpaid credit bill.
+              </li>
+              <li>
+                <strong>Authority Transfer:</strong> Call is "transferred" to a fake officer wearing a uniform over a messaging app video call.
+              </li>
+              <li>
+                <strong>Psychological Pressure:</strong> Forged documents bearing your name are flashed on screen to panic you into obedience.
+              </li>
+              <li>
+                <strong>Financial Extraction:</strong> You are instructed to break FDs or transfer savings into a "safe account" until "investigation ends."
+              </li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <div class="checklist-header">
+              <h3>Interactive Protection Checklist</h3>
+              <span class="checklist-count" id="da-progress">0 / 6 reviewed</span>
+            </div>
+            <p class="helper-text mb-sm">Tick each step to confirm you know how to respond.</p>
+            <ul class="checklist" id="da-checklist">
+              <li><label><input type="checkbox" class="da-check"><span><strong>Disconnect immediately</strong> if pressured to stay on a video call or threatened with online arrest.</span></label></li>
+              <li><label><input type="checkbox" class="da-check"><span><strong>Never transfer money</strong> to any "verification," "RBI," or "safe custody" account.</span></label></li>
+              <li><label><input type="checkbox" class="da-check"><span><strong>Break the isolation:</strong> Call a trusted family member, friend, or your local police station in person.</span></label></li>
+              <li><label><input type="checkbox" class="da-check"><span><strong>Never share screen</strong> or install remote-access apps (like AnyDesk/TeamViewer) on a caller's request.</span></label></li>
+              <li><label><input type="checkbox" class="da-check"><span><strong>Preserve evidence:</strong> Note phone numbers, UPI IDs, bank details, and screenshots if safe to do so.</span></label></li>
+              <li><label><input type="checkbox" class="da-check"><span><strong>Report immediately</strong> by calling <strong>1930</strong> or filing at <code>cybercrime.gov.in</code>.</span></label></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         4. Malicious Application Awareness
+         ========================= -->
+    <section id="apk-safety" class="section section-alt" aria-labelledby="apk-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-amber">Mobile Security</span>
+          <h2 id="apk-heading" class="section-title">Malicious Application &amp; APK Awareness</h2>
+          <p class="section-desc">
+            Fake Android APK files disguised as wedding invites, electricity bills, traffic challans, KYC updates, or instant-loan apps can silently steal SMS OTPs and banking access.
+          </p>
+        </div>
+
+        <div class="split-grid">
+          <div class="card">
+            <h3>What Makes an APK File Suspicious?</h3>
+            <ul class="bullet-list spaced-list">
+              <li><strong>Delivered via chat or SMS:</strong> Legitimate banks, government offices, and couriers never send <code>.apk</code> files over WhatsApp, Telegram, or text messages.</li>
+              <li><strong>Disguised double names:</strong> Files like <code>RTO_Challan_Update.apk</code> or <code>Wedding_Invite.apk</code> trick users into tapping before reading the extension.</li>
+              <li><strong>"Install unknown apps" prompt:</strong> Android blocks sideloaded apps by default. Scammers walk you through turning that protection off.</li>
+              <li><strong>Urgency &amp; rewards:</strong> Claims of power disconnection, pending refund, lottery win, or low-interest instant loan.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Safe Installation Guidelines</h3>
+            <ul class="bullet-list spaced-list">
+              <li><strong>Use official app stores only:</strong> Stick to Google Play Store or Apple App Store and verify the exact developer name.</li>
+              <li><strong>Keep Google Play Protect ON:</strong> Open Play Store &rarr; Profile &rarr; Play Protect &rarr; verify scanning is enabled.</li>
+              <li><strong>Read reviews &amp; install counts:</strong> Watch for sudden spikes of generic 5-star reviews or complaints about harassment and charges.</li>
+              <li><strong>Update your phone regularly:</strong> Security patches close vulnerabilities exploited by spyware.</li>
+              <li><strong>If you installed a bad APK:</strong> Turn on Airplane Mode immediately, notify your bank from another device, uninstall the app (or factory reset if it won't remove), and call <strong>1930</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Permissions Comparison Table -->
+        <div class="card mt-lg">
+          <h3 class="mb-xs">Dangerous Android Permissions to Question</h3>
+          <p class="helper-text mb-md">Ask yourself: <em>"Does a flashlight, calculator, or PDF invite really need this?"</em></p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Permission</th>
+                  <th scope="col">Risk Level</th>
+                  <th scope="col">How Malware Abuses It</th>
+                  <th scope="col">Legitimate Use Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Accessibility Service</strong></td>
+                  <td><span class="risk-pill pill-high">Critical</span></td>
+                  <td>Reads everything on screen, captures PINs, and auto-clicks buttons without your consent.</td>
+                  <td>Screen readers for visually impaired users.</td>
+                </tr>
+                <tr>
+                  <td><strong>Read / Receive SMS</strong></td>
+                  <td><span class="risk-pill pill-high">High</span></td>
+                  <td>Silently intercepts banking OTPs and forwards them to attackers.</td>
+                  <td>Your default messaging app.</td>
+                </tr>
+                <tr>
+                  <td><strong>Install Unknown Apps</strong></td>
+                  <td><span class="risk-pill pill-high">High</span></td>
+                  <td>Drops additional hidden malware payloads onto the phone.</td>
+                  <td>Trusted browsers/stores (keep off by default).</td>
+                </tr>
+                <tr>
+                  <td><strong>Display Over Other Apps</strong></td>
+                  <td><span class="risk-pill pill-med">Medium</span></td>
+                  <td>Draws fake login screens on top of real banking apps to steal credentials.</td>
+                  <td>Chat bubbles or call caller-ID overlays.</td>
+                </tr>
+                <tr>
+                  <td><strong>Contacts &amp; Call Logs</strong></td>
+                  <td><span class="risk-pill pill-med">Medium</span></td>
+                  <td>Harvested by predatory loan apps to harass friends and family.</td>
+                  <td>Phone dialer or messaging apps.</td>
+                </tr>
+                <tr>
+                  <td><strong>Device Administrator</strong></td>
+                  <td><span class="risk-pill pill-high">Critical</span></td>
+                  <td>Prevents you from uninstalling the malicious app or locks your device.</td>
+                  <td>Company-managed work MDM devices.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         5. Cyber Safety Education
+         ========================= -->
+    <section id="education" class="section" aria-labelledby="edu-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-info">Learning Hub</span>
+          <h2 id="edu-heading" class="section-title">Cyber Safety Education</h2>
+          <p class="section-desc">
+            Switch between five core topics to recognize everyday attack patterns and build safe habits.
+          </p>
+        </div>
+
+        <!-- Accessible Tabs -->
+        <div class="tabs" role="tablist" aria-label="Cyber safety education topics">
+          <button type="button" role="tab" class="tab-btn active" id="tab-phishing" aria-selected="true" aria-controls="panel-phishing">Phishing Examples</button>
+          <button type="button" role="tab" class="tab-btn" id="tab-passwords" aria-selected="false" aria-controls="panel-passwords" tabindex="-1">Password Safety</button>
+          <button type="button" role="tab" class="tab-btn" id="tab-otp" aria-selected="false" aria-controls="panel-otp" tabindex="-1">OTP Fraud</button>
+          <button type="button" role="tab" class="tab-btn" id="tab-social" aria-selected="false" aria-controls="panel-social" tabindex="-1">Social Engineering</button>
+          <button type="button" role="tab" class="tab-btn" id="tab-payments" aria-selected="false" aria-controls="panel-payments" tabindex="-1">Online Payment Fraud</button>
+        </div>
+
+        <!-- Tab Panels -->
+        <div class="tab-panels">
+          <!-- Panel 1: Phishing Examples -->
+          <div role="tabpanel" id="panel-phishing" aria-labelledby="tab-phishing" class="tab-panel active">
+            <div class="split-grid">
+              <article class="card example-card example-bad">
+                <div class="example-header">
+                  <span class="risk-pill pill-high">Fake SMS Example (Defanged)</span>
+                  <span class="mono-small">Sender: +91-XXXXX-43210</span>
+                </div>
+                <blockquote class="message-mock">
+                  "URGENT: Your bank KYC expires TODAY! Account will be frozen in 2 hrs. Update immediately: hxxps://kyc-bank-verify[.]top/login"
+                </blockquote>
+                <h4>Red Flags to Spot</h4>
+                <ul class="bullet-list">
+                  <li>Sent from a random personal mobile number, not an official bank header.</li>
+                  <li>Artificial panic ("TODAY", "2 hrs") to stop you from thinking.</li>
+                  <li>Suspicious lookalike domain ending in <code>.top</code> instead of your bank's official domain.</li>
+                </ul>
+              </article>
+
+              <article class="card example-card example-good">
+                <div class="example-header">
+                  <span class="risk-pill pill-low">Safe Response Habit</span>
+                  <span class="mono-small">Verify Independently</span>
+                </div>
+                <blockquote class="message-mock">
+                  Ignore the link in the message. Open your bank's official app directly, or type its verified website address yourself (or use a saved bookmark) to check your KYC status.
+                </blockquote>
+                <h4>Quick Verification Rule</h4>
+                <ul class="bullet-list">
+                  <li>Hover over links on desktop to preview the true destination (never click to check).</li>
+                  <li>Watch for misspellings like <code>paypa1</code>, <code>sbi-secure-login</code>, or extra hyphens.</li>
+                  <li>Remember: legitimate banks never ask for PINs, CVVs, or OTPs via links.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <!-- Panel 2: Password Safety -->
+          <div role="tabpanel" id="panel-passwords" aria-labelledby="tab-passwords" class="tab-panel" hidden>
+            <div class="card-grid-3">
+              <article class="card info-card">
+                <h3>Use Long Passphrases</h3>
+                <p>Length beats weird symbols. Combine 4 random unrelated words (e.g., <code>River!Mango#Lamp$2026</code>) to aim for 14+ characters.</p>
+                <p class="helper-text mt-sm"><strong>Privacy note:</strong> CyberShield never asks you to type your real password anywhere.</p>
+              </article>
+              <article class="card info-card">
+                <h3>Unique Per Account</h3>
+                <p>If one small website suffers a breach, attackers try the same email + password on your banking and email accounts (credential stuffing). Use a trusted password manager.</p>
+              </article>
+              <article class="card info-card">
+                <h3>Turn On MFA / 2FA</h3>
+                <p>Enable Multi-Factor Authentication on email, banking, and social accounts. Prefer an authenticator app or hardware passkey over SMS when available.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Panel 3: OTP Fraud -->
+          <div role="tabpanel" id="panel-otp" aria-labelledby="tab-otp" class="tab-panel" hidden>
+            <div class="split-grid">
+              <div class="card">
+                <h3>Common OTP Pretexts</h3>
+                <ul class="bullet-list spaced-list">
+                  <li><strong>"Refund / Cashback OTP":</strong> Scammers claim they need an OTP to send you money. <em>Receiving money never requires an OTP.</em></li>
+                  <li><strong>"Wrongly sent OTP":</strong> A stranger says they typed your number by mistake and begs for the 6-digit code—it's actually your own account reset code.</li>
+                  <li><strong>"Courier / Delivery rescheduling":</strong> Fake agents ask for a code to confirm redelivery or cancel an order.</li>
+                  <li><strong>"Call forwarding / SIM upgrade":</strong> Dialing codes like <code>*401*...</code> can secretly divert your calls and OTPs to a scammer.</li>
+                </ul>
+              </div>
+              <div class="card callout-inline">
+                <h3>The Golden Rule of OTPs</h3>
+                <p class="big-rule">An OTP is a digital key to authorize a transaction or login. NEVER read, forward, or screenshot it to anyone—even someone claiming to be from your bank or the police.</p>
+                <p class="helper-text mt-sm">Always read the full SMS message before typing any OTP—check the <strong>amount</strong> and the <strong>purpose</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 4: Social Engineering -->
+          <div role="tabpanel" id="panel-social" aria-labelledby="tab-social" class="tab-panel" hidden>
+            <div class="card-grid-4">
+              <article class="card info-card">
+                <div class="step-pill pill-blue">Tactic 1</div>
+                <h3>Urgency &amp; Fear</h3>
+                <p>"Your electricity will be cut tonight" or "Your account is locked"—panic bypasses careful judgment.</p>
+              </article>
+              <article class="card info-card">
+                <div class="step-pill pill-blue">Tactic 2</div>
+                <h3>Authority &amp; Pretexting</h3>
+                <p>Posing as IT support, HR, bank managers, or police to trigger automatic compliance.</p>
+              </article>
+              <article class="card info-card">
+                <div class="step-pill pill-blue">Tactic 3</div>
+                <h3>Greed &amp; Baiting</h3>
+                <p>Part-time job offers ("like videos for &#8377;5,000/day"), fake stock tips, or free gift vouchers.</p>
+              </article>
+              <article class="card info-card">
+                <div class="step-pill pill-blue">Tactic 4</div>
+                <h3>Emotional Trust</h3>
+                <p>Romance scams, fake relative emergencies using AI-cloned voices, or charity impersonation.</p>
+              </article>
+            </div>
+            <div class="card mt-md">
+              <h3>The Pause &ndash; Verify &ndash; Protect Habit</h3>
+              <p><strong>Pause</strong> when a message triggers strong emotion. <strong>Verify</strong> through an independent, trusted channel (e.g., hang up and dial the number on the back of your bank card). <strong>Protect</strong> by never sharing credentials, money, or screen access until verified.</p>
+            </div>
+          </div>
+
+          <!-- Panel 5: Online Payment Fraud -->
+          <div role="tabpanel" id="panel-payments" aria-labelledby="tab-payments" class="tab-panel" hidden>
+            <div class="card-grid-3">
+              <article class="card info-card">
+                <h3>UPI Collect &amp; QR Traps</h3>
+                <p><strong>Scanning a QR code or entering your UPI PIN only SENDS money</strong>—it is never required to receive a refund, prize, or OLX/marketplace payment.</p>
+              </article>
+              <article class="card info-card">
+                <h3>Fake Customer Care Numbers</h3>
+                <p>Never trust phone numbers from random search ads or social media comments. Always get support numbers from the official app or website.</p>
+              </article>
+              <article class="card info-card">
+                <h3>Screen-Share &amp; Card Skimming</h3>
+                <p>Never share your screen while using banking apps. Disable international or unused card channels and set low daily transaction limits inside your bank app.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         6. Awareness Quiz
+         ========================= -->
+    <section id="quiz" class="section section-alt" aria-labelledby="quiz-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-prototype">Interactive Self-Check</span>
+          <h2 id="quiz-heading" class="section-title">Cyber Safety Awareness Quiz</h2>
+          <p class="section-desc">
+            Test your knowledge with 10 practical questions. Your answers stay locally in your browser—no sign-up required.
+          </p>
+        </div>
+
+        <div class="card quiz-card" id="quiz-container">
+          <!-- Progress Bar -->
+          <div class="quiz-top">
+            <span id="quiz-progress-text" class="quiz-progress-text">Question 1 of 10</span>
+            <span id="quiz-score-live" class="quiz-score-live">Score: 0</span>
+          </div>
+          <div class="meter-track mb-md" role="progressbar" id="quiz-meter-track" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1" aria-label="Quiz progress">
+            <div class="meter-fill meter-fill-blue" id="quiz-meter-fill"></div>
+          </div>
+
+          <!-- Active Question View -->
+          <div id="quiz-question-view">
+            <h3 id="quiz-question" class="quiz-question">Loading question...</h3>
+            <div id="quiz-options" class="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+            <div id="quiz-feedback" class="quiz-feedback" role="status" aria-live="polite" hidden></div>
+            <div class="quiz-actions">
+              <button type="button" id="quiz-next-btn" class="btn btn-primary" hidden>Next Question</button>
+              <button type="button" id="quiz-reset-inline-btn" class="btn btn-ghost">Restart Quiz</button>
+            </div>
+          </div>
+
+          <!-- Final Results View -->
+          <div id="quiz-summary-view" hidden>
+            <div class="summary-banner">
+              <span class="result-kicker">Quiz Complete</span>
+              <h3 id="quiz-final-score" class="summary-score">You scored 0 / 10</h3>
+              <p id="quiz-final-message" class="summary-message"></p>
+              <div class="hero-actions center-actions">
+                <button type="button" id="quiz-retake-btn" class="btn btn-primary">Retake Quiz</button>
+                <a href="#reporting" class="btn btn-secondary">View 1930 Reporting Info</a>
+              </div>
+            </div>
+            <h4 class="result-subhead">Answer Review</h4>
+            <ol id="quiz-review-list" class="quiz-review-list"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         7. Official Reporting Section (India)
+         ========================= -->
+    <section id="reporting" class="section" aria-labelledby="report-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-live">Official India Resources &bull; Real Links</span>
+          <h2 id="report-heading" class="section-title">Report Cybercrime in India</h2>
+          <p class="section-desc">
+            If you suspect financial fraud or cybercrime, act immediately during the "Golden Hour" to maximize the chance of freezing stolen funds.
+          </p>
+        </div>
+
+        <div class="split-grid">
+          <div class="card helpline-card">
+            <span class="badge badge-danger">24&times;7 National Helpline</span>
+            <div class="helpline-number">1930</div>
+            <p>
+              Call the official <strong>National Cybercrime Helpline (1930)</strong> immediately for online financial fraud (UPI, net banking, credit/debit card, or scam transfers).
+            </p>
+            <div class="hero-actions">
+              <a href="tel:1930" class="btn btn-primary">Call 1930</a>
+              <button type="button" id="copy-1930-btn" class="btn btn-secondary">Copy 1930</button>
+            </div>
+            <p id="copy-status" class="helper-text mt-sm" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="card portal-card">
+            <span class="badge badge-info">Genuine External Government Portal</span>
+            <h3>National Cybercrime Reporting Portal</h3>
+            <p>
+              File an official online complaint for financial fraud, phishing, impersonation, Digital Arrest scams, malicious apps, and cyber harassment directly with the Government of India.
+            </p>
+            <p class="mono-url">https://cybercrime.gov.in/</p>
+            <a
+              href="https://cybercrime.gov.in/"
+              class="btn btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open cybercrime.gov.in &#8599;
+            </a>
+            <p class="helper-text mt-sm">Opens the official portal in a new tab using <code>rel="noopener noreferrer"</code>.</p>
+          </div>
+        </div>
+
+        <div class="card-grid-4 mt-lg">
+          <article class="card info-card">
+            <div class="step-pill pill-green">Step 1</div>
+            <h3>Call 1930 Immediately</h3>
+            <p>Report unauthorized transfers within the first few hours so banks and law enforcement can flag recipient accounts.</p>
+          </article>
+          <article class="card info-card">
+            <div class="step-pill pill-green">Step 2</div>
+            <h3>Save All Evidence</h3>
+            <p>Keep screenshots of chats, scammer phone numbers, URLs, fake warrants, UPI IDs, and transaction UTR/reference numbers.</p>
+          </article>
+          <article class="card info-card">
+            <div class="step-pill pill-green">Step 3</div>
+            <h3>Notify Your Bank</h3>
+            <p>Block compromised cards, freeze net banking, and submit a written dispute reference with your bank's official helpline.</p>
+          </article>
+          <article class="card info-card">
+            <div class="step-pill pill-green">Step 4</div>
+            <h3>File Online Complaint</h3>
+            <p>Submit the full report on <code>https://cybercrime.gov.in/</code> and save your acknowledgement number to track status.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================
+       Footer
+       ========================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-text">Cyber<span>Shield</span></span>
+        </div>
+        <p class="footer-text">
+          Educational cybersecurity awareness platform. Built with HTML5, CSS3, and vanilla JavaScript (Phase 1 frontend). Flask &amp; SQLite backend planned for Phase 2.
+        </p>
+      </div>
+      <div>
+        <h3 class="footer-heading">Prototype Disclosure</h3>
+        <p class="footer-text">
+          The URL scanner, quiz, and dashboard snapshot run strictly locally as educational prototypes. No fake live threat API is used. The <strong>1930</strong> helpline and <strong>cybercrime.gov.in</strong> link are genuine external official resources.
+        </p>
+      </div>
+      <div>
+        <h3 class="footer-heading">Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="#scanner">URL Scanner</a></li>
+          <li><a href="#digital-arrest">Digital Arrest</a></li>
+          <li><a href="#apk-safety">APK Safety</a></li>
+          <li><a href="#quiz">Awareness Quiz</a></li>
+          <li><a href="#reporting">Report 1930</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>CyberShield &mdash; Educational Security Awareness Project</span>
+      <span>Privacy First: Zero real passwords, OTPs, or banking data collected.</span>
+    </div>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
